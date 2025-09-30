@@ -14,17 +14,18 @@ class Otp extends Model {
         'address',
         'type',
         'code',
+        'used_at',
         'expired_at',
-        'attempts_count',
+        'attemps_count',
         'max_attemps',
-        
     ];
 
-    public function user() : BelongsTo {
-        return $this->belongsTo(User::class);
-    }
+    protected $casts = [
+        'expired_at' => 'datetime',
+        'used_at' => 'datetime',
+    ];
 
-    public function role() : BelongsTo {
-        return $this->belongsTo(Role::class)
+    public function purpose() : BelongsTo {
+        return $this->belongsTo(OtpPurpose::class);
     }
 }
