@@ -3,13 +3,13 @@
 namespace App\Customer\Register\DTOs;
 
 class ResetPasswordDTO {
-    public int $otp_id;
+    public int $otpId;
     public string $password;
-    public string $new_password;
+    public string $newPassword;
 
     public function __construct(array $data){
-        $this->otp_id = $data['otp_id'];
+        $this->otpId = $data['otp_id'];
         $this->password = $data['password'];
-        $this->new_password = $data['new_password'];
+        $this->newPassword = $data['new_password'];
     } 
 }

@@ -4,11 +4,11 @@ namespace App\Common\Auth\DTOs;
 
 class VerifyOtpDTO {
     
-    public int $otp_id;
+    public int $otpId;
     public string $code;
 
     public function __construct(array $data){
-        $this->otp_id = $data['otp_id'];
+        $this->otpId = $data['otp_id'];
         $this->code = $data['code'];
     } 
 }

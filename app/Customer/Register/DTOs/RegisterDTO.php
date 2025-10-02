@@ -3,8 +3,8 @@
 namespace App\Customer\Register\DTOs;
 
 class RegisterDTO {
-    
-    public int $otp_id;
+
+    public int $otpId;
     public string $email;
     public string $password;
     public string $name;
@@ -12,7 +12,7 @@ class RegisterDTO {
     public ?string $phone = null;
 
     public function __construct(array $data) {
-        $this->otp_id = $data['otp_id'];
+        $this->otpId = $data['otp_id'];
         $this->email = $data['email'];
         $this->password = $data['password'];
         $this->name = $data['name'];

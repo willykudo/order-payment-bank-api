@@ -29,7 +29,7 @@ class OtpControllerAuth extends Controller {
         
         $dto = new VerifyOtpDTO($request->validated());
 
-        $otp = Otp::with('purpose')->find($dto->otp_id);
+        $otp = Otp::with('purpose')->find($dto->otpId);
 
         if (!$otp) {
             throw new \Exception('OTP not found');

@@ -16,7 +16,7 @@ class VerifyOtpAction {
      */
 
     public function execute(VerifyOtpDTO $dto, ?string $expectedPurpose = null): Otp {
-        $otp = Otp::with('purpose')->find($dto->otp_id);
+        $otp = Otp::with('purpose')->find($dto->otpId);
 
         // query aja
         if (!$otp) {

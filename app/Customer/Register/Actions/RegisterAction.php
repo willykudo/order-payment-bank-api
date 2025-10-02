@@ -20,7 +20,7 @@ class RegisterAction
      */
     public function execute(RegisterDTO $dto): Customer
     {
-            $otp = Otp::find($dto->otp_id);
+            $otp = Otp::find($dto->otpId);
 
             if (!$otp) {
                 throw new ModelNotFoundException('OTP not found.');

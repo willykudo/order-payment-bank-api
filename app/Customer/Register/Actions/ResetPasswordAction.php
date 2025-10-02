@@ -9,9 +9,9 @@ use Illuminate\Support\Facades\Hash;
 
 class ResetPasswordAction {
     public function execute(ResetPasswordDTO $dto){
-        $otp = Otp::find($dto->otp_id);
+        $otp = Otp::find($dto->otpId);
 
-        if (!$otp || !$otp->used_at) { 
+        if (!$otp || !$otp->usedAt) { 
             throw new \Exception("Invalid or unused OTP");
         }
 
@@ -21,7 +21,7 @@ class ResetPasswordAction {
             throw new \Exception("User not found for this OTP");
         }
 
-        $user->password = bcrypt($dto->new_password);
+        $user->password = bcrypt($dto->newPassword);
         $user->save();
 
         return $user;

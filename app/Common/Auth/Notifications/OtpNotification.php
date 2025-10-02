@@ -21,6 +21,7 @@ class OtpNotification extends Notification {
     public function toMail($notifiable) {
         return (new MailMessage)
             ->subject('Your OTP Code')
+            ->line("{$this->otp->purpose->name}")
             ->line("Your OTP code is: {$this->otp->code}")
             ->line("It will expire at {$this->otp->expired_at->format('H:i:s')}")
             ->line('If you did not request this, ignore this email.');

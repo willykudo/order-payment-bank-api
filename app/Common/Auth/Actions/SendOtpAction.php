@@ -16,7 +16,7 @@ class SendOtpAction{
      */
     public function execute(SendOtpDTO $dto): Otp {
         $otp = Otp::create([
-            'otp_purpose_id' => $dto->otp_purpose_id,
+            'otp_purpose_id' => $dto->otpPurposeId,
             'address' => $dto->address,
             'type' => $dto->type,
             'code' => (string) random_int(100000, 999999),
