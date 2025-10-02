@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Requests\Customer;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class ForgetPasswordRequest extends FormRequest {
+
+    public function authorize(): bool {
+        return true;
+    }
+
+    public function rules(): array {
+        return [
+            'address' => ['required', 'string'],
+        ];
+    }
+}

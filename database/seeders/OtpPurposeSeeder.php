@@ -14,12 +14,12 @@ class OtpPurposeSeeder extends Seeder
 
         DB::table('otp_purpose')->insert([
             [
-                'name' => 'login',
+                'name' => 'register',
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
             [
-                'name' => 'register',
+                'name' => 'forget_password',
                 'created_at' => $now,
                 'updated_at' => $now,
             ],

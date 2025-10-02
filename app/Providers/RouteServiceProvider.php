@@ -14,18 +14,13 @@ class RouteServiceProvider extends ServiceProvider
 
         $this->routes(function () {
             // Route API default
-            // Route::middleware('api')
-            //     ->prefix('api')
-            //     ->group(base_path('routes/api.php'));
+            Route::middleware('api')
+                ->prefix('api')
+                ->group(base_path('routes/api.php'));
 
             // Route Web default
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
-
-            // Tambahkan route v1 custom
-            Route::prefix('api/v1')
-                ->middleware('api')
-                ->group(base_path('routes/v1.php'));
         });
     }
 }
