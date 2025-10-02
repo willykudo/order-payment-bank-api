@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Customer\Register\DTOs;
+namespace App\Customer\Auth\DTOs;
 
 class LoginDTO {
     

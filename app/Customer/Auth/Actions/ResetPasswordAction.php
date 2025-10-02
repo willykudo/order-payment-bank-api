@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Customer\Register\Actions;
-use App\Customer\Register\DTOs\ResetPasswordDTO;
+namespace App\Customer\Auth\Actions;
+use App\Customer\Auth\DTOs\ResetPasswordDTO;
 use App\Http\Requests\Customer\ResetPasswordRequest;
 use App\Common\Auth\Models\Otp;
 use App\Common\Auth\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class ResetPasswordAction {
     public function execute(ResetPasswordDTO $dto){
@@ -16,7 +17,7 @@ class ResetPasswordAction {
             ->first();
 
         if (!$otp) { 
-            throw new \Exception("Invalid or unused OTP");
+            throw new ModelNotFoundException("Invalid or unused OTP");
         }
 
         $user = User::query()

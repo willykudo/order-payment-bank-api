@@ -3,20 +3,24 @@
 namespace App\Http\Controllers\Customer\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Customer\ForgetPasswordRequest;
-use App\Http\Requests\Customer\RegisterUserRequest;
-use App\Customer\Register\DTOs\RegisterDTO;
-use App\Customer\Register\Actions\RegisterAction;
-use App\Http\Requests\Customer\LoginRequest;
-use App\Customer\Register\DTOs\LoginDTO;
-use App\Customer\Register\Actions\LoginAction;
+use App\Http\Requests\Customer\Auth\ForgetPasswordRequest;
+use App\Http\Requests\Customer\Auth\RegisterUserRequest;
+use App\Customer\Auth\DTOs\RegisterDTO;
+use App\Customer\Auth\Actions\RegisterAction;
+use App\Http\Requests\Customer\Auth\LoginRequest;
+use App\Customer\Auth\DTOs\LoginDTO;
+use App\Customer\Auth\Actions\LoginAction;
 use Illuminate\Http\Request;
 use App\Common\Auth\Actions\SendOtpAction;
 use App\Common\Auth\DTOs\SendOtpDTO;
-use App\Customer\Register\Models\Customer;
-use App\Http\Requests\Customer\ResetPasswordRequest;
-use App\Customer\Register\DTOs\ResetPasswordDTO;
-use App\Customer\Register\Actions\ResetPasswordAction;
+use App\Customer\Auth\Models\Customer;
+use App\Http\Requests\Customer\Auth\ResetPasswordRequest;
+use App\Customer\Auth\DTOs\ResetPasswordDTO;
+use App\Customer\Auth\Actions\ResetPasswordAction;
+use App\Http\Resources\Customer\Auth\CustomerResource;
+use App\Http\Resources\Customer\Auth\UserResource;
+use App\Http\Resources\Common\Auth\BaseResource;
+use App\Http\Resources\Common\Auth\OtpResource;
 
 class AuthController extends Controller
 {
@@ -25,38 +29,34 @@ class AuthController extends Controller
         $dto = new RegisterDTO($request->validated());
         $customer = $action->execute($dto);
 
-        return response()->json([
-            'data' => $customer
-        ], 201);
+        return new CustomerResource($customer);
     }
 
-    public function login(LoginRequest $request, LoginAction $action) {
+    public function login(LoginRequest $request, LoginAction $action) 
+    {
         $dto = new LoginDTO($request->validated());
         $customer = $action->execute($dto);
 
-        return response()->json([
-            'data' => $customer
-        ], 200);
+        return new CustomerResource($customer);
     }
 
-    public function logout(Request $request) {
+    public function logout(Request $request) 
+    {
 
         $request->user()->currentAccessToken()->delete();
 
-        // api resource ya
-        return response()->json([
-            'message' => 'Logged out successfully'
+        return new BaseResource([
+            'success' => true,
         ]);
     }
 
-    public function forgetPassword(ForgetPasswordRequest $request, SendOtpAction $action) {
+    public function forgetPassword(ForgetPasswordRequest $request, SendOtpAction $action) 
+    {
 
         $customer = Customer::where('address', $request->address)->first();
 
         if (!$customer) {
-            return response()->json([
-                'message' => 'Email not found',
-            ], 404);
+            return new BaseResource(['message' => 'Customer not found with this address']);
         }
 
         $dto = new SendOtpDTO([
@@ -64,20 +64,16 @@ class AuthController extends Controller
             'address' => $request->address,
             'type' => 'email',
         ]);
-        $otp = $action->execute($dto);
-        
 
-        return response()->json([
-            'otp' => $otp->id,
-        ], 200);
+        $otp = $action->execute($dto);        
+        return new OtpResource($otp);
     }
 
-    public function resetPassword(ResetPasswordRequest $request, ResetPasswordAction $action) {
+    public function resetPassword(ResetPasswordRequest $request, ResetPasswordAction $action) 
+    {
         $dto = new ResetPasswordDTO($request->validated());
         $user = $action->execute($dto);
 
-        return response()->json([
-            'data' => $user,
-        ], 200);
+        return new UserResource($user);
     }
 }

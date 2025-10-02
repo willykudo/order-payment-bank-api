@@ -15,6 +15,7 @@ class SendOtpAction{
      * @return Otp
      */
     public function execute(SendOtpDTO $dto): Otp {
+        
         $otp = Otp::create([
             'otp_purpose_id' => $dto->otpPurposeId,
             'address' => $dto->address,
@@ -27,6 +28,8 @@ class SendOtpAction{
 
         if($dto->type === 'email') {
             SendOtpEmail::dispatch($otp);
+        } else {
+            
         }
 
         return $otp;

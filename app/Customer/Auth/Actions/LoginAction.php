@@ -1,13 +1,15 @@
 <?php
 
-namespace App\Customer\Register\Actions;
+namespace App\Customer\Auth\Actions;
 
-use App\Customer\Register\DTOs\LoginDTO;
+use App\Customer\Auth\DTOs\LoginDTO;
 use App\Common\Auth\Models\Otp;
 use App\Common\Auth\Models\User;
-use App\Customer\Register\Models\Customer;
+use App\Customer\Auth\Models\Customer;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class LoginAction
 {
@@ -27,11 +29,14 @@ class LoginAction
             ->first();
 
         if (!$user || !Hash::check($dto->password, $user->password)) {
-            throw new \Exception('Invalid credentials');
+            throw ValidationException::withMessages([
+                'email' => 'The provided credentials are incorrect.',
+                'password' => 'The provided credentials are incorrect.',
+            ]);
         }
 
         if (!$user->customer) {
-            throw new \Exception('Customer profile not found');
+            throw new ModelNotFoundException('Customer profile not found');
         }
 
         $token = $user->createToken('customer-auth')->plainTextToken;

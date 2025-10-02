@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Customer\Register\Actions;
+namespace App\Customer\Auth\Actions;
 
-use App\Customer\Register\DTOs\RegisterDTO;
+use App\Customer\Auth\DTOs\RegisterDTO;
 use App\Common\Auth\Models\User;
-use App\Customer\Register\Models\Customer;
+use App\Customer\Auth\Models\Customer;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use App\Common\Auth\Models\Otp;

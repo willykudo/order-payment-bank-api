@@ -4,6 +4,8 @@ namespace App\Common\Auth\Actions;
 
 use App\Common\Auth\DTOs\VerifyOtpDTO;
 use App\Common\Auth\Models\Otp;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 
 class VerifyOtpAction {
@@ -16,7 +18,7 @@ class VerifyOtpAction {
      */
 
     public function execute(VerifyOtpDTO $dto, ?string $expectedPurpose = null): Otp {
-        
+
         $query = Otp::with('purpose')
             ->where('id', $dto->otpId)
             ->where('expired_at', '>', Carbon::now())
@@ -30,12 +32,14 @@ class VerifyOtpAction {
         $otp = $query->first();
 
         if (!$otp) {
-            throw new \Exception('OTP not found or invalid state');
+            throw new ModelNotFoundException('OTP not found or invalid state');
         }
 
         if ($otp->code !== $dto->code) {
             $otp->increment('attemps_count');
-            throw new \Exception('Invalid OTP code');
+            throw ValidationException::withMessages([
+                'code' => 'Invalid OTP code'
+            ]);
         }
 
         $otp->update(['used_at' => now()]);

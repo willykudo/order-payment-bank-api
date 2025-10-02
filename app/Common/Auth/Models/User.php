@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Customer\Register\Models\Customer;
+use App\Customer\Auth\Models\Customer;
 
 class User extends Authenticatable {
 
