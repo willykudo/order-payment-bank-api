@@ -9,20 +9,27 @@ use Illuminate\Support\Facades\Hash;
 
 class ResetPasswordAction {
     public function execute(ResetPasswordDTO $dto){
-        $otp = Otp::find($dto->otpId);
+        $otp = Otp::query()
+            ->where('id', $dto->otpId)
+            ->where('otp_purpose_id', 2)
+            ->whereNotNull('used_at') 
+            ->first();
 
-        if (!$otp || !$otp->usedAt) { 
+        if (!$otp) { 
             throw new \Exception("Invalid or unused OTP");
         }
 
-        $user = User::where('email', $otp->address)->first();
+        $user = User::query()
+            ->where('email', $otp->address)
+            ->first();
 
         if (!$user) {
-            throw new \Exception("User not found for this OTP");
+            throw new ModelNotFoundException("User not found for this OTP");
         }
 
-        $user->password = bcrypt($dto->newPassword);
-        $user->save();
+        $user->update([
+            'password' => Hash::make($dto->newPassword),
+        ]);
 
         return $user;
     }

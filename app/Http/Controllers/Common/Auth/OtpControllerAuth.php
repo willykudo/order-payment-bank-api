@@ -18,9 +18,7 @@ class OtpControllerAuth extends Controller {
         $dto = new SendOtpDTO($request->validated());
         $otp = $action->execute($dto);
 
-        // message gausa
         return response()->json([
-            'message' => 'OTP sent',
             'otp_id' => $otp->id
         ]);
     }
@@ -28,18 +26,10 @@ class OtpControllerAuth extends Controller {
     public function verify(VerifyOtpRequest $request, VerifyOtpAction $action) {
         
         $dto = new VerifyOtpDTO($request->validated());
-
         $otp = Otp::with('purpose')->find($dto->otpId);
-
-        if (!$otp) {
-            throw new \Exception('OTP not found');
-        }
-
         $otp = $action->execute($dto, $otp->purpose->name);
 
-        // lempar id
         return response()->json([
-            'message' => 'OTP verified successfully',
             'otp_id' => $otp->id
         ]);
     }

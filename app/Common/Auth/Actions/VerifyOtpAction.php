@@ -16,33 +16,29 @@ class VerifyOtpAction {
      */
 
     public function execute(VerifyOtpDTO $dto, ?string $expectedPurpose = null): Otp {
-        $otp = Otp::with('purpose')->find($dto->otpId);
+        
+        $query = Otp::with('purpose')
+            ->where('id', $dto->otpId)
+            ->where('expired_at', '>', Carbon::now())
+            ->whereColumn('attemps_count', '<', 'max_attemps')
+            ->whereNull('used_at');
 
-        // query aja
+        if ($expectedPurpose) {
+            $query->whereHas('purpose', fn($q) => $q->where('name', $expectedPurpose));
+        }
+
+        $otp = $query->first();
+
         if (!$otp) {
-            throw new \Exception('OTP not found');
-        }
-
-        if ($otp->expired_at < Carbon::now()) {
-            throw new \Exception('OTP expired');
-        }
-
-        if ($otp->attemps_count >= $otp->max_attemps) {
-            throw new \Exception('OTP max attemps exceeded');
+            throw new \Exception('OTP not found or invalid state');
         }
 
         if ($otp->code !== $dto->code) {
-            $otp->attemps_count += 1;
-            $otp->save();
-            throw new \Exception('OTP code invalid');
+            $otp->increment('attemps_count');
+            throw new \Exception('Invalid OTP code');
         }
 
-        if ($expectedPurpose && $otp->purpose->name !== $expectedPurpose) {
-            throw new \Exception('OTP purpose must be ' . $expectedPurpose);
-        }
-
-        $otp->used_at = now();
-        $otp->save();
+        $otp->update(['used_at' => now()]);
 
         return $otp;
     }

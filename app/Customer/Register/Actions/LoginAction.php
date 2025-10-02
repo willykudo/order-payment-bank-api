@@ -20,27 +20,24 @@ class LoginAction
      */
     public function execute(LoginDTO $dto): Customer
     {
-        $user = User::where('email', $dto->email)->first();
+        $user = User::query()
+            ->with('customer')
+            ->where('email', $dto->email)
+            ->where('is_active', true)
+            ->first();
 
         if (!$user || !Hash::check($dto->password, $user->password)) {
             throw new \Exception('Invalid credentials');
         }
 
-        if (!$user->is_active) {
-            throw new \Exception('User account is inactive');
-        }
-
-        $customer = $user->customer;
-
-        if (!$customer) {
+        if (!$user->customer) {
             throw new \Exception('Customer profile not found');
         }
 
         $token = $user->createToken('customer-auth')->plainTextToken;
 
-        // handle beda device gimana?
-        $customer->access_token = $token;
+        $user->customer->access_token = $token;
 
-        return $customer;
+        return $user->customer;
     }
 }

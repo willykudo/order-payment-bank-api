@@ -26,7 +26,6 @@ class AuthController extends Controller
         $customer = $action->execute($dto);
 
         return response()->json([
-            'message' => 'Customer registered successfully',
             'data' => $customer
         ], 201);
     }
@@ -36,14 +35,12 @@ class AuthController extends Controller
         $customer = $action->execute($dto);
 
         return response()->json([
-            'message' => 'Login successful',
             'data' => $customer
         ], 200);
     }
 
     public function logout(Request $request) {
 
-        // personal access token
         $request->user()->currentAccessToken()->delete();
 
         // api resource ya
@@ -71,7 +68,6 @@ class AuthController extends Controller
         
 
         return response()->json([
-            'message' => 'Password reset successful',
             'otp' => $otp->id,
         ], 200);
     }
@@ -81,7 +77,6 @@ class AuthController extends Controller
         $user = $action->execute($dto);
 
         return response()->json([
-            'message' => 'Password reset successful',
             'data' => $user,
         ], 200);
     }

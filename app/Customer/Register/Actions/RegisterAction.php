@@ -20,14 +20,14 @@ class RegisterAction
      */
     public function execute(RegisterDTO $dto): Customer
     {
-            $otp = Otp::find($dto->otpId);
+            $otp = Otp::query()
+                ->where('id', $dto->otpId)
+                ->where('otp_purpose_id', 1) 
+                ->whereNotNull('used_at')
+                ->first();
 
             if (!$otp) {
                 throw new ModelNotFoundException('OTP not found.');
-            }
-
-            if ($otp->used_at === null) {
-                throw new \Exception('OTP has not been verified.');
             }
 
             $user = User::create([
