@@ -8,6 +8,8 @@ use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Customer\Auth\Models\Customer;
+use App\Admin\Auth\Models\Admin;
+use App\Common\Auth\Models\PasswordReset;
 
 class User extends Authenticatable {
 

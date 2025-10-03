@@ -1,11 +1,8 @@
 <?php
 
 namespace App\Customer\Auth\DTOs;
+use App\Common\BaseDTO;
 
-class ForgetPasswordDTO {
+class ForgetPasswordDTO extends BaseDTO {
     public string $address;
-
-    public function __construct(array $data){
-        $this->address = $data['address'];
-    } 
 }

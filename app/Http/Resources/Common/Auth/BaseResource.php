@@ -4,11 +4,13 @@ namespace App\Http\Resources\Common\Auth;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class BaseResource extends JsonResource {
+class BaseResource extends JsonResource 
+{
     
     public static $wrap = null;
 
-    public function toArray($request): array {
+    public function toArray($request): array 
+    {
         return [
             'success' => true,
             'message' => '',

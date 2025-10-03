@@ -1,9 +1,11 @@
 <?php 
 
-namespace App\Common\Auth\Models;
+namespace App\Admin\Auth\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Common\Auth\Models\User;
+use App\Common\Auth\Models\Role;
 
 class Admin extends Model {
 

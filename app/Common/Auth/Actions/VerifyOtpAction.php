@@ -6,9 +6,13 @@ use App\Common\Auth\DTOs\VerifyOtpDTO;
 use App\Common\Auth\Models\Otp;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\RateLimiter;
+use App\Common\Auth\Traits\OtpThrottle;
 use Carbon\Carbon;
 
 class VerifyOtpAction {
+
+    use OtpThrottle;
 
     /**
      * Execute OTP verification.
@@ -18,6 +22,8 @@ class VerifyOtpAction {
      */
 
     public function execute(VerifyOtpDTO $dto, ?string $expectedPurpose = null): Otp {
+
+        $this->checkOtpThrottle($dto->otpId, $dto->email ?? null);
 
         $query = Otp::with('purpose')
             ->where('id', $dto->otpId)

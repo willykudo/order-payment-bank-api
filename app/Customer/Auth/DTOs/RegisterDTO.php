@@ -2,7 +2,7 @@
 
 namespace App\Customer\Auth\DTOs;
 
-class RegisterDTO {
+class RegisterDTO  {
 
     public int $otpId;
     public string $email;
@@ -11,7 +11,7 @@ class RegisterDTO {
     public ?string $photo = null;
     public ?string $phone = null;
 
-    public function __construct(array $data) {
+    public function __construct(array $data){
         $this->otpId = $data['otp_id'];
         $this->email = $data['email'];
         $this->password = $data['password'];
@@ -19,4 +19,5 @@ class RegisterDTO {
         $this->photo = $data['photo'] ?? null;
         $this->phone = $data['phone'] ?? null;
     }
+
 }

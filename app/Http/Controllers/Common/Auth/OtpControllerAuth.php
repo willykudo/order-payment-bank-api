@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Common\Auth;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Common\Auth\Actions\SendOtpAction;
 use App\Common\Auth\Actions\VerifyOtpAction;
 use App\Common\Auth\DTOs\SendOtpDTO;
@@ -15,18 +16,23 @@ use App\Http\Resources\Common\Auth\OtpResource;
 
 class OtpControllerAuth extends Controller {
 
-    public function send(SendOtpRequest $request, SendOtpAction $action) {
+    public function send(SendOtpRequest $request, SendOtpAction $action) 
+    {       
         $dto = new SendOtpDTO($request->validated());
-        $otp = $action->execute($dto);
+        $otp = DB::transaction(function () use ($action, $dto) {
+            return $action->execute($dto);
+        });
 
         return new OtpResource($otp);
     }
 
-    public function verify(VerifyOtpRequest $request, VerifyOtpAction $action) {
-        
+    public function verify(VerifyOtpRequest $request, VerifyOtpAction $action) 
+    {   
         $dto = new VerifyOtpDTO($request->validated());
         $otp = Otp::with('purpose')->find($dto->otpId);
-        $otp = $action->execute($dto, $otp->purpose->name);
+        $otp = DB::transaction(function () use ($action, $dto, $otp) {
+            return $action->execute($dto, $otp->purpose->name);
+        });
 
         return new OtpResource($otp);
     }

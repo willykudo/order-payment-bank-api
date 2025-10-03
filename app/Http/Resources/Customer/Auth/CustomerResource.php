@@ -1,11 +1,14 @@
 <?php
 
 namespace App\Http\Resources\Customer\Auth;
+
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Customer\Auth\Models\Customer;
 
-class CustomerResource extends JsonResource {
-    public function toArray($request): array {
+class CustomerResource extends JsonResource 
+{
+    public function toArray($request): array 
+    {
         /** @var Customer $this */
         return [
             'id' => $this->id,

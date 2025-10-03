@@ -4,8 +4,10 @@ namespace App\Http\Resources\Common\Auth;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Common\Auth\Models\Otp;
 
-class OtpResource extends JsonResource {
-    public function toArray($request): array {
+class OtpResource extends JsonResource 
+{
+    public function toArray($request): array 
+    {
         /** @var Otp $this */
         return [
             'id' => $this->id,

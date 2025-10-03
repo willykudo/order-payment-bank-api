@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Customer\Auth;
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Customer\Auth\ForgetPasswordRequest;
 use App\Http\Requests\Customer\Auth\RegisterUserRequest;
 use App\Customer\Auth\DTOs\RegisterDTO;
 use App\Customer\Auth\Actions\RegisterAction;
-use App\Http\Requests\Customer\Auth\LoginRequest;
+use App\Http\Requests\Common\Auth\LoginRequest;
 use App\Customer\Auth\DTOs\LoginDTO;
 use App\Customer\Auth\Actions\LoginAction;
-use Illuminate\Http\Request;
 use App\Common\Auth\Actions\SendOtpAction;
 use App\Common\Auth\DTOs\SendOtpDTO;
 use App\Customer\Auth\Models\Customer;
@@ -22,21 +23,23 @@ use App\Http\Resources\Customer\Auth\UserResource;
 use App\Http\Resources\Common\Auth\BaseResource;
 use App\Http\Resources\Common\Auth\OtpResource;
 
+
 class AuthController extends Controller
 {
     public function register(RegisterUserRequest $request, RegisterAction $action)
     {
-        $dto = new RegisterDTO($request->validated());
-        $customer = $action->execute($dto);
-
+        $dto = new RegisterDTO($request->validated()); 
+        $customer = DB::transaction(function () use ($action, $dto)
+        { 
+            return $action->execute($dto);
+        });
+        
         return new CustomerResource($customer);
     }
 
     public function login(LoginRequest $request, LoginAction $action) 
     {
-        $dto = new LoginDTO($request->validated());
-        $customer = $action->execute($dto);
-
+        $customer = $action->execute($request->email, $request->password);
         return new CustomerResource($customer);
     }
 
@@ -55,9 +58,7 @@ class AuthController extends Controller
 
         $customer = Customer::where('address', $request->address)->first();
 
-        if (!$customer) {
-            return new BaseResource(['message' => 'Customer not found with this address']);
-        }
+        if (!$customer) return new BaseResource(['message' => 'Customer not found with this address']);
 
         $dto = new SendOtpDTO([
             'otp_purpose_id' => 2,
@@ -72,7 +73,10 @@ class AuthController extends Controller
     public function resetPassword(ResetPasswordRequest $request, ResetPasswordAction $action) 
     {
         $dto = new ResetPasswordDTO($request->validated());
-        $user = $action->execute($dto);
+        $user = DB::transaction(function () use ($action, $dto) 
+        { 
+            return $action->execute($dto); 
+        });
 
         return new UserResource($user);
     }
