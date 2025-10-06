@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Modules\Auth\DTOs;
+
+class RegisterDTO  {
+
+    public int $otpId;
+    public string $email;
+    public string $password;
+    public string $name;
+    public ?string $photo = null;
+    public ?string $phone = null;
+
+    public function __construct(array $data){
+        $this->otpId = $data['otp_id'];
+        $this->email = $data['email'];
+        $this->password = $data['password'];
+        $this->name = $data['name'];
+        $this->photo = $data['photo'] ?? null;
+        $this->phone = $data['phone'] ?? null;
+    }
+
+}
